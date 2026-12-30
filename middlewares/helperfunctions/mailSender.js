@@ -7,8 +7,8 @@ const mailSender = async (messageConfig, ...recipients) => {
       port: 465,
       host: "smtp.gmail.com",
       auth: {
-        user: `info.earlyoffice@gmail.com`,
-        pass: `bsdgboajogzbgsyr`,
+        user: process.env.MAIL_USER,
+        pass: process.env.MAIL_PASS,
       },
     });
 
