@@ -55,8 +55,10 @@ async function getStudentByInterest(req, res) {
 }
 
 async function activatePayment(req, res) {
-  // Replace with your Paystack API key
-  const paystackApiKey = "sk_test_6952ba2bf69f4f25313ac7dfebc2b641aedb449b";
+  const paystackApiKey = process.env.PAYSTACK_SECRET_KEY;
+  if (!paystackApiKey) {
+    return res.status(503).json({ error: "Payments are not configured" });
+  }
 
   // Replace with the amount and email from the request body
   const { amount, email } = req.body;

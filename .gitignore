@@ -2,3 +2,8 @@
 yarn.lock
 .env
 .history
+
+# user uploads contain personal data
+/uploads/*
+!/uploads/.gitkeep
+!.env.example
